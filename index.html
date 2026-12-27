@@ -143,6 +143,44 @@ main .hero p{max-width:27em;font-size:clamp(1rem,1.38vw,1.16rem);margin:18px 0 0
 @media(max-width:460px){#work #filters{width:100%}#work #filters button{flex:1;padding:0 4px;gap:5px;font-size:.86rem}#work .tag{top:10px;left:10px}#work .flip-label{bottom:10px;right:10px}#work .reverse p{font-size:.93rem}#work .info p{font-size:.95rem}}
 @media(prefers-reduced-motion:no-preference){#work .card{transition:border-color .3s,box-shadow .3s,opacity .5s,translate .5s}#work .front:hover svg{transform:scale(1.035)}#work .info .read:after{transition:.25s}}
 @media(prefers-reduced-motion:reduce){#work .front svg{transition:none}}
+main #experience{width:min(1180px,92%);padding-block:clamp(48px,6vw,88px);border-block:1px solid var(--line)}
+#experience .history{margin-top:36px}
+#experience article{--tone:var(--accent);--rail:22%;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);padding:0;gap:0}
+#experience article+article{--tone:#4cdcc1;padding-top:24px}
+[data-theme=light] #experience article+article{--tone:#007666}
+#experience .position{margin:0 0 0 40px;padding:clamp(24px,2.6vw,34px);border-radius:24px;background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--tone) 11%,transparent),transparent 55%),var(--panel);isolation:isolate}
+[data-theme=light] #experience .position{background-color:white}
+#experience .position:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--tone) 62%,var(--line));box-shadow:0 14px 42px -28px var(--tone)}
+#experience .trace{width:26%;position:absolute;right:0;top:0;color:var(--tone);opacity:.3;z-index:-1;border-top-right-radius:24px;pointer-events:none;mask-image:linear-gradient(110deg,transparent 5%,black)}
+#experience .when{padding:35px 0 0;display:block}
+#experience .when time{font:700 clamp(1rem,1.45vw,1.2rem) man;letter-spacing:-.035em;margin:0;padding:0}
+#experience .when small{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:.9rem}
+#experience article:first-child:after{left:var(--rail);top:49px;height:calc(100% + 24px);background:linear-gradient(var(--accent),var(--line) 42%,var(--line) 63%,#3bbca6)}
+#experience .position:before{top:42px;left:-46px;width:11px;height:11px;background:var(--tone);box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 14%,transparent),0 0 19px var(--tone)}
+#experience .employer{display:flex;gap:16px}
+#experience .mono{width:54px;flex:0 0 54px;height:54px;font-size:1.1rem;box-shadow:inset 0 1px 1px #fff6,0 6px 20px #0002;border-radius:16px}
+#experience .employer h3{font-size:clamp(1.2rem,2vw,1.65rem);letter-spacing:-.04em;line-height:1.22}
+#experience .employer strong{font-size:1rem;margin-top:4px;color:var(--tone);font-weight:500}
+#experience .position p{font-size:1rem;line-height:1.65;margin:20px 0 0;max-width:72ch}
+#experience .stack{margin-top:18px;gap:7px}
+#experience .stack li{font-size:.82rem;background:var(--panel);padding:5px 10px;border-radius:8px}
+#experience .worklink{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-size:.93rem;text-decoration:none;margin:14px 0 -9px}
+#experience .worklink:hover{text-decoration:underline}
+@media(max-width:820px){
+#experience .history{margin-top:24px}
+#experience article{grid-template-columns:1fr;padding-left:24px}
+#experience .when{padding:0 0 12px;display:flex;align-items:center;gap:16px}
+#experience .when small{margin:0;font-size:.82rem}
+#experience .position{margin:0;padding:20px;border-radius:18px}
+#experience article:first-child:after{left:6px;top:11px;height:calc(100% + 24px)}
+#experience .position:before{left:-24px;top:-41px}
+#experience .trace{opacity:.16}
+#experience .mono{width:42px;height:42px;flex-basis:42px;font-size:.96rem;border-radius:12px}
+#experience .employer{gap:11px}
+#experience .employer strong{font-size:.91rem}
+#experience .position p{font-size:.96rem;margin-top:16px}
+}
+@media(max-width:470px){#experience .employer{align-items:start}#experience .position{padding:16px}#experience .employer h3{font-size:1.12rem}#experience .trace{display:none}#experience .when{gap:10px}#experience .stack li{font-size:.77rem}}
 </style></head>
 <body id=top><header><nav class=wrap aria-label="Main navigation"><a class=logo href=#top aria-label="Sohail Ahmad home"><img src=mark.svg alt="">Sohail Ahmad</a><div id=links><a href=#work>Work</a><a href=#experience>Experience</a><a href=#certifications>Certifications</a><a href=#about>About</a><a href=#contact>Contact</a></div><div class="tools"><button id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button><a aria-label="Download CV" class=resume href=resume.pdf download><svg width=17 height=17 viewBox="0 0 20 20" fill=none stroke=currentColor stroke-width=1.7><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span>Download </span>CV</a></div><button id=menu aria-label="Navigation menu" aria-controls=links aria-expanded=false></button></nav></header>
 <main><section class="wrap hero"><div><div class=available><i></i> Open to internships</div><h1>Sohail Ahmad<span>.</span></h1><h2>Full-stack developer &amp; AI builder</h2><p>I build full-stack web apps, multilingual voice assistants and interactive data dashboards.</p>
@@ -152,14 +190,14 @@ main .hero p{max-width:27em;font-size:clamp(1rem,1.38vw,1.16rem);margin:18px 0 0
 <section id="experience" class="wrap block" aria-labelledby="career">
 <h2 id="career">Experience<span>.</span></h2>
 <div class="history">
-<article><div class="when"><time>Apr – Jun 2026</time><small>Remote</small></div>
-<div class="position"><div class="employer"><b class="mono">DH</b><div><h3>DevelopersHub Corporation</h3><strong>Full Stack Development Intern</strong></div></div>
-<p>I built a storefront where shoppers could filter products, manage their cart and pay through Stripe. I connected the React interface to an Express API, tested requests in Postman and deployed the app on Render and Vercel.</p>
-<ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
-<a class="worklink" href="https://github.com/sohailahmad-techhub/e-com-full-stack">View storefront code</a></div></article>
-<article><div class="when"><time>Aug – Oct 2025</time><small>Remote</small></div>
-<div class="position"><div class="employer"><b class="mono">IP</b><div><h3>Internship Pakistan</h3><strong>Web Development Intern</strong></div></div>
-<p>I built a personal portfolio, a travel website and an online shop. I then worked on a full-stack application for a service that helps people find free accommodation.</p>
+<article><div class="when"><time>Apr – Jun 2026</time><small><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Remote</small></div>
+<div class="position"><svg class="trace" aria-hidden="true" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 0C110 12 102 106 250 100"/><path d="M2 0C113 16 102 101 250 96"/><path d="M4 0C116 20 102 96 250 92"/><path d="M6 0C119 24 102 91 250 88"/><path d="M8 0C122 28 102 86 250 84"/><path d="M10 0C125 32 102 81 250 80"/><path d="M12 0C128 36 102 76 250 76"/><path d="M14 0C131 40 102 71 250 72"/><path d="M16 0C134 44 102 66 250 68"/><path d="M18 0C137 48 102 61 250 64"/><path d="M20 0C140 52 102 56 250 60"/><path d="M22 0C143 56 102 51 250 56"/><path d="M24 0C146 60 102 46 250 52"/><path d="M26 0C149 64 102 41 250 48"/><path d="M28 0C152 68 102 36 250 44"/><path d="M30 0C155 72 102 31 250 40"/><path d="M32 0C158 76 102 26 250 36"/></svg><div class="employer"><b class="mono" aria-hidden="true">DH</b><div><h3>Full-Stack Development Intern</h3><strong>DevelopersHub Corporation</strong></div></div>
+<p>I built a React storefront with product filters, a shopping cart and Stripe checkout. I connected it to an Express API, tested requests in Postman and deployed the app on Render and Vercel.</p>
+<ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Stripe</li></ul>
+<a class="worklink" href="https://github.com/sohailahmad-techhub/e-com-full-stack">View storefront code <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></article>
+<article><div class="when"><time>Aug – Oct 2025</time><small><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Remote</small></div>
+<div class="position"><svg class="trace" aria-hidden="true" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 0C110 12 102 106 250 100"/><path d="M2 0C113 16 102 101 250 96"/><path d="M4 0C116 20 102 96 250 92"/><path d="M6 0C119 24 102 91 250 88"/><path d="M8 0C122 28 102 86 250 84"/><path d="M10 0C125 32 102 81 250 80"/><path d="M12 0C128 36 102 76 250 76"/><path d="M14 0C131 40 102 71 250 72"/><path d="M16 0C134 44 102 66 250 68"/><path d="M18 0C137 48 102 61 250 64"/><path d="M20 0C140 52 102 56 250 60"/><path d="M22 0C143 56 102 51 250 56"/><path d="M24 0C146 60 102 46 250 52"/><path d="M26 0C149 64 102 41 250 48"/><path d="M28 0C152 68 102 36 250 44"/><path d="M30 0C155 72 102 31 250 40"/><path d="M32 0C158 76 102 26 250 36"/></svg><div class="employer"><b class="mono" aria-hidden="true">IP</b><div><h3>Web Development Intern</h3><strong>Internship Pakistan</strong></div></div>
+<p>I built a portfolio, a travel website and an online shop. I also contributed to a full-stack app that helps people find free accommodation.</p>
 <ul class="stack"><li>Front-end development</li><li>Full-stack development</li></ul></div></article>
 </div></section>
 <section class="wrap block" id="certifications" aria-labelledby="cert-title"><h2 id="cert-title">Certifications<span>.</span></h2>
