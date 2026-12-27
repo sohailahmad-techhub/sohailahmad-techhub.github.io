@@ -43,7 +43,21 @@ header .resume span{display:inline;margin-right:-.22em}
 header .resume svg{display:block}
 header :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 body :is(#work,#experience,#certifications,#about,#contact){scroll-margin-top:86px}
-@media(max-width:980px){
+@media(min-width:701px){
+header #menu{display:none!important}
+header #links,header #links.open{display:flex;position:static;width:auto}
+}
+@media(min-width:701px) and (max-width:980px){
+header nav.wrap{width:96%;gap:6px}
+header .logo{font-size:1rem;gap:5px}
+header .logo img{width:23px}
+header #links{font-size:.84rem;gap:0}
+header #links a{padding-inline:clamp(6px,1vw,10px)}
+header .tools{gap:6px;margin:0}
+header .resume{padding:0 12px}
+header .resume span{display:none}
+}
+@media(max-width:700px){
 header nav.wrap{height:68px;width:min(92%,850px);gap:8px}
 header .tools{margin-left:auto;gap:8px}
 header #links{display:none}
@@ -277,7 +291,7 @@ styleCards();new MutationObserver(styleCards).observe(grid,{childList:true});
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
  new ResizeObserver(schedule).observe(document.body);
  const close=()=>{if(menu.getAttribute('aria-expanded')==='true')menu.click()};
- matchMedia('(max-width:980px)').addEventListener('change',close);
+ matchMedia('(max-width:700px)').addEventListener('change',close);
  bar.querySelector('.logo').addEventListener('click',close);
  bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))close()});
  menu.addEventListener('click',e=>{if(e.detail===0)queueMicrotask(()=>{if(menu.getAttribute('aria-expanded')==='true')links[0].focus()})});
