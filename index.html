@@ -23,8 +23,44 @@ article+article .mono{background:linear-gradient(140deg,#329a99,#10545d)}.employ
 @media(prefers-reduced-motion:no-preference){.awards>:is(a,.dual){transition:transform .25s,box-shadow .25s}.awards>:is(a,.dual):hover{transform:translateY(-3px)}}
 @media(min-width:761px) and (max-width:960px){#links{font-size:.8rem;gap:10px}.logo{white-space:nowrap}nav{gap:8px}.resume{padding-inline:10px}}#certifications [hidden]{display:none!important}.badgeTools,.choices{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.badgeTools{margin-top:22px}.badgeTools input{background:transparent;color:var(--ink);border:1px solid var(--line);padding:13px 16px;border-radius:12px;font:inherit;width:min(100%,390px);min-width:0}.badgeTools input::placeholder{color:inherit;opacity:.75}.choices a{color:var(--accent);font-weight:700;padding:10px 0}.choices a:hover{text-decoration:underline}.awards>:is(a,.dual){overflow-wrap:anywhere}.awards:has(+details[open] summary[hidden]){margin-bottom:0}#certifications details:has(summary[hidden]) .awards{margin-top:16px}
 #certifications .collection{border-bottom:1px solid var(--line)}#certifications .collection summary{width:100%;display:flex;align-items:center;gap:12px;color:var(--ink);font-size:clamp(1.05rem,2vw,1.32rem);padding:21px 0;list-style:none;letter-spacing:-.025em}#certifications summary::-webkit-details-marker{display:none}.collection summary span{font-size:.84rem;border-radius:16px;background:#718aff20;padding:4px 10px;color:var(--accent)}.collection summary:after{content:'+';margin-left:auto;color:var(--accent);font-size:1.45rem}.collection[open] summary:after{content:'−'}.collection .awards{margin:0 0 24px}.badgeTools{margin-bottom:16px}.badgeTools button{color:var(--accent);background:transparent;font:inherit;font-weight:700;cursor:pointer;padding:10px 0;border:none;margin-left:auto}.medals{display:grid;gap:6px;flex:none}.medals img{width:clamp(64px,7vw,92px);height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:15px;padding:5px}.medals img[hidden]{display:none}.medals:has(img+img) img{width:58px}.collection .awards>:is(a,.dual){align-items:center}.collection .awards h3{font-size:clamp(1rem,1.5vw,1.16rem)}@media(max-width:480px){.medals img,.medals:has(img+img) img{width:54px;padding:3px;border-radius:10px}.collection .awards>:is(a,.dual){align-items:start;padding:14px}.badgeTools input{width:100%}}
+body{overflow-x:clip}
+header{--glass:#080a10ed;--panel-nav:#10131e;--soft:color-mix(in srgb,var(--ink) 5%,transparent);position:sticky;top:0;z-index:50;border-color:transparent;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+html body>header,html[data-theme=light] body>header{background:var(--glass)}
+[data-theme=light] header{--glass:#f7f9ffed;--panel-nav:#fff}
+header.raised{border-color:var(--line);box-shadow:0 7px 28px #060c2210}
+header nav.wrap{width:min(1180px,94%);height:78px;gap:12px}
+header .logo{font-size:1.16rem;gap:9px;white-space:nowrap}
+header .logo img{width:31px}
+header #links{gap:2px;padding:4px;border:1px solid var(--line);border-radius:40px;background:var(--soft);font-size:.9rem}
+header #links a{position:relative;justify-content:center;padding:0 clamp(10px,1vw,16px);border-radius:26px;min-height:40px;white-space:nowrap}
+header #links a:hover{color:var(--ink);background:var(--soft)}
+header #links a[aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
+header .tools{gap:10px;margin:0}
+header #theme,header #menu{border:1px solid var(--line);background:var(--soft);border-radius:50%;width:44px;height:44px;margin:0;flex:none}
+header .resume{margin:0;gap:7px;justify-content:center;min-height:44px;padding:0 17px;font-size:.9rem;font-weight:700;border:1px solid #ffffff24;background:linear-gradient(115deg,#4869ef,#384ed0);color:white;box-shadow:0 4px 16px #3455ef26;white-space:nowrap}
+header .resume:hover{box-shadow:0 5px 22px #425aff59;filter:brightness(1.1)}
+header .resume span{display:inline;margin-right:-.22em}
+header .resume svg{display:block}
+header :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body :is(#work,#experience,#certifications,#about,#contact){scroll-margin-top:86px}
+@media(max-width:980px){
+header nav.wrap{height:68px;width:min(92%,850px);gap:8px}
+header .tools{margin-left:auto;gap:8px}
+header #links{display:none}
+header #links.open,html[data-theme=light] header #links.open{display:grid;position:absolute;top:calc(100% + 4px);inset-inline:0;width:100%;border-radius:20px;padding:9px;gap:3px;background:var(--panel-nav);box-shadow:0 18px 46px #03072138;font-size:1rem;max-height:calc(100dvh - 85px);overflow:auto}
+header #links a{justify-content:space-between;min-height:46px;border-radius:12px;padding:0 16px}
+header #links a:after{content:'↘' / '';font-size:1.1rem;opacity:.62}
+header #menu{display:grid;place-content:center;gap:5px}
+header #menu:before,header #menu:after{content:'';display:block;background:currentColor;height:2px;width:18px;border-radius:3px}
+header #menu[aria-expanded=true]:before{transform:translateY(3.5px) rotate(45deg)}
+header #menu[aria-expanded=true]:after{transform:translateY(-3.5px) rotate(-45deg)}
+body :is(#work,#experience,#certifications,#about,#contact){scroll-margin-top:74px}
+}
+@media(max-width:550px){header .resume span{display:none}header .resume{padding:0 12px;gap:5px}header .logo{font-size:1rem;gap:6px}header .logo img{width:24px}}
+@media(max-width:380px){header .resume svg{display:none}header nav.wrap,header .tools{gap:4px}header .logo{font-size:.93rem}header .logo img{width:20px}}
+@media(prefers-reduced-motion:no-preference){header #menu:before,header #menu:after,header #links a,header .resume{transition:all .2s ease}}
 </style></head>
-<body id=top><header><nav class=wrap><a class=logo href=#top aria-label="Sohail Ahmad home"><img src=mark.svg alt="">Sohail Ahmad</a><div id=links><a href=#work>Work</a><a href=#experience>Experience</a><a href=#certifications>Certifications</a><a href=#about>About</a><a href=#contact>Contact</a></div><div class="tools"><button id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button><a aria-label="Download CV" class=resume href=resume.pdf download><svg width=17 height=17 viewBox="0 0 20 20" fill=none stroke=currentColor stroke-width=1.7><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span>Download </span>CV</a></div><button id=menu aria-label="Navigation menu" aria-controls=links aria-expanded=false>☰</button></nav></header>
+<body id=top><header><nav class=wrap aria-label="Main navigation"><a class=logo href=#top aria-label="Sohail Ahmad home"><img src=mark.svg alt="">Sohail Ahmad</a><div id=links><a href=#work>Work</a><a href=#experience>Experience</a><a href=#certifications>Certifications</a><a href=#about>About</a><a href=#contact>Contact</a></div><div class="tools"><button id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button><a aria-label="Download CV" class=resume href=resume.pdf download><svg width=17 height=17 viewBox="0 0 20 20" fill=none stroke=currentColor stroke-width=1.7><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span>Download </span>CV</a></div><button id=menu aria-label="Navigation menu" aria-controls=links aria-expanded=false></button></nav></header>
 <main><section class="wrap hero"><div><div class=available><i></i> Available for work</div><h1>Sohail Ahmad<span>.</span></h1><h2>Full-stack developer &amp; AI builder</h2><p>I build web applications, multilingual AI tools and data dashboards from Mardan, Pakistan.</p>
 <div class=actions><a class=primary href=#work>Explore work</a><a class=social href=https://github.com/sohailahmad-techhub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.7 11.7 0 0 1 5.9 0C17.4 5 18.4 5.3 18.4 5.3c.7 1.6.3 2.8.2 3.1.7.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg></a><a class=social href=https://www.linkedin.com/in/sohail-ahmad-developer/ aria-label=LinkedIn><b>in</b></a><a class=social href=mailto:sohailarman030837@gmail.com aria-label="Email Sohail"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><rect x=2 y=4 width=20 height=16 rx=3 /><path d="m3 6 9 7 9-7"/></svg></a></div></div>
 <img class=art width="1402" height="1122" style="height:auto" src=knot.webp alt="" fetchpriority=high></section>
@@ -125,4 +161,27 @@ field.addEventListener('input',filter);tools.hidden=false;filter()
 <div class="degree"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7zM7 15v8q9 7 18 0v-8M30 12v11"/></svg><div><b>BS Computer Science (Software)</b><small>Abdul Wali Khan University Mardan · Expected 2027</small></div></div>
 </div></div></section>
 <footer id=contact><div class=wrap><h2>Let’s build something<span>.</span></h2><p>Open to internships, freelance work and open-source collaborations.</p><a href=mailto:sohailarman030837@gmail.com>sohailarman030837@gmail.com</a> <button id=copy aria-live=polite>Copy email</button><div class=row><small>Mardan, Pakistan · <time id=clock></time> PKT</small><a href=#top>Back to top</a></div></div></footer></main>
-<dialog id=detail aria-labelledby=title><button id=close aria-label="Close project">×</button><div id=inside></div></dialog><script src=app.js></script></body></html>
+<dialog id=detail aria-labelledby=title><button id=close aria-label="Close project">×</button><div id=inside></div></dialog><script src=app.js></script><script>(()=>{
+ const bar=document.querySelector('header'),menu=document.getElementById('menu'),links=[...bar.querySelectorAll('#links a')],sections=links.map(a=>document.querySelector(a.hash));
+ let last=-2,queued=false;
+ function update(){
+  queued=false;
+  bar.classList.toggle('raised',scrollY>8);
+  let index=sections.findLastIndex(el=>el.getBoundingClientRect().top<=bar.offsetHeight+95);
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-3) index=links.length-1;
+  if(last===index)return;
+  last=index;
+  links.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ }
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+ new ResizeObserver(schedule).observe(document.body);
+ const close=()=>{if(menu.getAttribute('aria-expanded')==='true')menu.click()};
+ matchMedia('(max-width:980px)').addEventListener('change',close);
+ bar.querySelector('.logo').addEventListener('click',close);
+ bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))close()});
+ menu.addEventListener('click',e=>{if(e.detail===0)queueMicrotask(()=>{if(menu.getAttribute('aria-expanded')==='true')links[0].focus()})});
+ menu.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if(menu.getAttribute('aria-expanded')!=='true')menu.click();links[0].focus()}});
+ update();
+})();
+</script></body></html>
